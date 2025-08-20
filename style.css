@@ -1,0 +1,106 @@
+:root{
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #94a3b8;
+  --primary: #22c55e;  /* verde disponível */
+  --danger: #ef4444;   /* vermelho vendido */
+  --accent: #60a5fa;   /* detalhes/realce */
+  --text: #e5e7eb;
+}
+
+*{ box-sizing: border-box }
+body{
+  margin:0;
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1000px 600px at 20% -10%, #1f2937, transparent),
+              radial-gradient(800px 500px at 120% 10%, #0b1020, transparent),
+              var(--bg);
+  color: var(--text);
+}
+
+/* Topbar */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px; border-bottom:1px solid #1f2937; background:#0b1020aa; backdrop-filter: blur(8px);
+  position: sticky; top:0; z-index: 10;
+}
+.brand{ display:flex; align-items:center; gap:10px }
+.logo{ font-size: 28px }
+.topbar h1{ font-size:18px; margin:0; letter-spacing: .5px }
+.cta{
+  background: linear-gradient(90deg,#22c55e,#16a34a);
+  color:#05130a; font-weight:700; padding:10px 16px; border-radius:10px; cursor:pointer;
+  text-decoration:none; box-shadow: 0 6px 20px #22c55e33; transition: transform .15s;
+}
+.cta:hover{ transform: translateY(-1px) }
+
+/* Layout */
+.container{ max-width: 1100px; margin: 24px auto; padding: 0 16px }
+
+/* Hero */
+.hero{ display:grid; grid-template-columns: 280px 1fr; gap:20px; align-items:center; }
+.hero-img{
+  width:100%; border-radius:18px; box-shadow: 0 10px 40px #0006; border:1px solid #1f2937; object-fit: cover;
+}
+.hero-info h2{ margin:0 0 6px }
+.hero-info p{ color: var(--muted); margin:4px 0 16px }
+.totais{ display:flex; gap:18px }
+.totais div{
+  background: #0b1020; border:1px solid #1f2937; border-radius:12px; padding:10px 14px; min-width:130px;
+}
+.totais small{ display:block; color:#9ca3af; letter-spacing:.3px }
+.totais strong{ font-size:20px }
+
+/* Grade com 5 fileiras de 20 */
+.grade{ display:flex; flex-direction:column; gap:18px; margin-top:16px }
+.fileira{ display:grid; grid-template-columns: repeat(20, 1fr); gap:10px }
+.badge{
+  font-size:12px; color:#9ca3af; margin:4px 0 0 4px
+}
+
+/* Número */
+.num{
+  position:relative; height:46px; border-radius:12px; display:grid; place-items:center;
+  background: #0e1625; border:1px solid #1f2937; color:#cbd5e1; cursor:pointer;
+  transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+  overflow:hidden;
+}
+.num::after{ /* brilho animado */
+  content:""; position:absolute; inset:-40%; background: conic-gradient(from 0deg, transparent, #60a5fa33, transparent 30%);
+  filter: blur(12px); transform: rotate(0deg); animation: spin 4s linear infinite; opacity:0;
+}
+.num:hover{ transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 24px #0005; }
+.num:hover::after{ opacity:1 }
+
+@keyframes spin { to{ transform: rotate(360deg) } }
+
+/* Estados */
+.disponivel{ background: #052b14; border-color: #134e28; color:#b7f7c6 }
+.vendido{ background: #2a0b0b; border-color: #581313; color:#fecaca; cursor:not-allowed }
+.selecionado{
+  outline: 2px solid var(--accent);
+  box-shadow: 0 0 0 6px #60a5fa22 inset, 0 8px 24px #60a5fa22;
+}
+
+/* Checkout */
+.checkout{ max-width: 720px; margin: 32px auto; padding: 0 16px; text-align: center }
+.form{
+  background:#0b1020; border:1px solid #1f2937; padding:20px; border-radius:14px; margin-top:14px
+}
+input{
+  width:100%; padding:12px 14px; margin:8px 0; border-radius:10px; border:1px solid #1f2937; background:#0f172a; color:#e5e7eb
+}
+button#btnPagar{
+  width:100%; padding:12px 16px; border-radius:10px; border:none; cursor:pointer; font-weight:800;
+  background: linear-gradient(90deg,#22c55e,#16a34a); color:#041107; box-shadow: 0 12px 30px #22c55e33;
+}
+.msg{ color:#a1a1aa; margin-top:10px }
+
+/* Footer */
+.footer{ text-align:center; color:#94a3b8; padding:30px 16px }
+
+/* Responsivo */
+@media (max-width: 860px){
+  .hero{ grid-template-columns: 1fr; }
+  .fileira{ grid-template-columns: repeat(10, 1fr); } /* quebra em 10 por linha no mobile */
+}
